@@ -1,6 +1,6 @@
 # Dictionnaire Silver
 
-Exécution `9a8643c4-f840-40ca-a9a8-885da0b065cb` du 2026-11-30 08:36 UTC, règles `v1`, lot Bronze `0a0174d9-02d1-44c7-91dc-8a52f99e2a7c`.
+Exécution `666b2ac7-c7b7-4cd9-bd7a-28b0d484fb1c` du 2026-11-30 08:41 UTC, règles `v1`, lot Bronze `90d8eedd-4404-47c4-bc86-16046c567c38`.
 
 ## silver.machine
 
@@ -92,4 +92,5 @@ Clé : `maintenance_id`
 | aucun_type | incident sans type |
 | badge_partage | badge associé à plusieurs noms d'opérateur |
 | incident_simultane | incident sur la même machine et à la même minute qu'un autre |
+| version_la_plus_recente | ligne gardée parmi plusieurs versions de la même clé (règle métier : la dernière reçue) |
 | incident_lie_inconnu | related_incident_id absent des incidents |

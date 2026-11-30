@@ -435,7 +435,7 @@
       "id": 7,
       "type": "table",
       "title": "Rapprochement Bronze → Silver",
-      "description": "Lignes Bronze = retenues + non retenues (copies, conflits, quarantaine : voir silver.lignes_non_retenues).",
+      "description": "Lignes Bronze = retenues + non retenues (copies, versions remplacées, conflits, quarantaine : voir silver.lignes_non_retenues).",
       "datasource": {
         "type": "grafana-postgresql-datasource",
         "uid": "indusense-silver"
@@ -463,8 +463,8 @@
     {
       "id": 8,
       "type": "barchart",
-      "title": "Télémétrie : lignes en conflit par machine",
-      "description": "Même machine et même heure, mesures différentes : toutes les versions sont hors du Silver, en attente d'une règle métier.",
+      "title": "Télémétrie : versions remplacées par machine",
+      "description": "Même machine et même heure, mesures différentes. Règle métier : la dernière version reçue est gardée, les autres sont remplacées.",
       "datasource": {
         "type": "grafana-postgresql-datasource",
         "uid": "indusense-silver"
@@ -485,14 +485,12 @@
           "editorMode": "code",
           "format": "table",
           "rawQuery": true,
-          "rawSql": "SELECT split_part(cle, ' | ', 1) AS machine, count(*) AS \"lignes en conflit\"\nFROM silver.lignes_non_retenues WHERE \"table\" = 'telemetry' AND motif = 'conflit' GROUP BY 1 ORDER BY 1"
+          "rawSql": "SELECT split_part(cle, ' | ', 1) AS machine,\n       count(*) FILTER (WHERE motif = 'remplacee') AS \"remplacées (règle : garder la dernière)\",\n       count(*) FILTER (WHERE motif = 'conflit') AS \"conflits sans règle\"\nFROM silver.lignes_non_retenues WHERE \"table\" = 'telemetry' AND motif IN ('remplacee', 'conflit') GROUP BY 1 ORDER BY 1"
         }
       ],
       "options": {
         "xTickLabelRotation": -45,
-        "legend": {
-          "showLegend": false
-        }
+        "stacking": "normal"
       }
     },
     {

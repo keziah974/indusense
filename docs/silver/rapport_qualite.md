@@ -1,17 +1,17 @@
 # Rapport de qualité Silver
 
-Exécution `9a8643c4-f840-40ca-a9a8-885da0b065cb` du 2026-11-30 08:36 UTC, règles `v1`, lot Bronze `0a0174d9-02d1-44c7-91dc-8a52f99e2a7c`.
+Exécution `666b2ac7-c7b7-4cd9-bd7a-28b0d484fb1c` du 2026-11-30 08:41 UTC, règles `v1`, lot Bronze `90d8eedd-4404-47c4-bc86-16046c567c38`.
 
 ## Rapprochement Bronze → Silver
 
-Chaque ligne Bronze a un seul statut : Bronze = retenue + copie + conflit + quarantaine.
+Chaque ligne Bronze a un seul statut : Bronze = retenue + copie + remplacee + conflit + quarantaine.
 
-| table | lot | Bronze | retenue | copie | conflit | quarantaine |
-|---|---|---|---|---|---|---|
-| machine | 0a0174d9-02d1-44c7-91dc-8a52f99e2a7c | 15 | 15 | 0 | 0 | 0 |
-| maintenance | 0a0174d9-02d1-44c7-91dc-8a52f99e2a7c | 115 | 115 | 0 | 0 | 0 |
-| releves_incidents | 0a0174d9-02d1-44c7-91dc-8a52f99e2a7c | 1245 | 1245 | 0 | 0 | 0 |
-| telemetry | 0a0174d9-02d1-44c7-91dc-8a52f99e2a7c | 135626 | 132940 | 0 | 2686 | 0 |
+| table | lot | Bronze | retenue | copie | remplacee | conflit | quarantaine |
+|---|---|---|---|---|---|---|---|
+| machine | 90d8eedd-4404-47c4-bc86-16046c567c38 | 15 | 15 | 0 | 0 | 0 | 0 |
+| maintenance | 90d8eedd-4404-47c4-bc86-16046c567c38 | 115 | 115 | 0 | 0 | 0 | 0 |
+| releves_incidents | 90d8eedd-4404-47c4-bc86-16046c567c38 | 1245 | 1245 | 0 | 0 | 0 | 0 |
+| telemetry | 90d8eedd-4404-47c4-bc86-16046c567c38 | 135626 | 134280 | 0 | 1346 | 0 | 0 |
 
 ## Valeurs absentes dans le Silver
 
@@ -19,9 +19,9 @@ Elles ne sont pas estimées (voir le journal).
 
 | table | colonne | vides | % vides |
 |---|---|---|---|
-| telemetry | temperature_c | 871 | 0.66% |
-| telemetry | pressure_bar | 970 | 0.73% |
-| telemetry | rotation_mean_rpm | 939 | 0.71% |
+| telemetry | temperature_c | 883 | 0.66% |
+| telemetry | pressure_bar | 982 | 0.73% |
+| telemetry | rotation_mean_rpm | 949 | 0.71% |
 | maintenance | related_incident_id | 90 | 78.26% |
 
 ## Drapeaux
@@ -30,7 +30,7 @@ Elles ne sont pas estimées (voir le journal).
 |---|---|---|
 | machine | 15 | 0 |
 | releves_incidents | 1245 | 701 |
-| telemetry | 132940 | 40380 |
+| telemetry | 134280 | 41718 |
 | maintenance | 115 | 0 |
 
 Détail par drapeau : voir `journal_transformations.md`.

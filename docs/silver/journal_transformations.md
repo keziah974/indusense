@@ -1,12 +1,13 @@
 # Journal des transformations
 
-Exécution `9a8643c4-f840-40ca-a9a8-885da0b065cb` du 2026-11-30 08:36 UTC, règles `v1`, lot Bronze `0a0174d9-02d1-44c7-91dc-8a52f99e2a7c`.
+Exécution `666b2ac7-c7b7-4cd9-bd7a-28b0d484fb1c` du 2026-11-30 08:41 UTC, règles `v1`, lot Bronze `90d8eedd-4404-47c4-bc86-16046c567c38`.
 
 ## machine
 
 - Renommages : aucun
 - Colonnes non reprises : `is_active` (aucune valeur dans la source), `created_at` (aucune valeur dans la source), `updated_at` (aucune valeur dans la source)
-- Lignes Bronze : 15 → retenues : 15, copies : 0, conflits : 0, quarantaine : 0
+- Lignes Bronze : 15 → retenues : 15, copies : 0, remplacées : 0, conflits : 0, quarantaine : 0
+- Versions multiples d'une même clé : aucune règle, toutes les versions sortent
 - Imputation : aucune
 
 Conversions :
@@ -30,7 +31,8 @@ aucun
 
 - Renommages : `date + time` → `occurred_at`, `operator_name` → `operator_name_pseudo`, `machine_id` → `machine_code`, `operator_badge` → `operator_badge_pseudo`
 - Colonnes non reprises : aucune
-- Lignes Bronze : 1245 → retenues : 1245, copies : 0, conflits : 0, quarantaine : 0
+- Lignes Bronze : 1245 → retenues : 1245, copies : 0, remplacées : 0, conflits : 0, quarantaine : 0
+- Versions multiples d'une même clé : aucune règle, toutes les versions sortent
 - Imputation : aucune
 
 Conversions :
@@ -67,7 +69,8 @@ Drapeaux sur les lignes retenues :
 
 - Renommages : `machine_id` → `machine_code`, `timestamp` → `measured_at`
 - Colonnes non reprises : aucune
-- Lignes Bronze : 135626 → retenues : 132940, copies : 0, conflits : 2686, quarantaine : 0
+- Lignes Bronze : 135626 → retenues : 134280, copies : 0, remplacées : 1346, conflits : 0, quarantaine : 0
+- Versions multiples d'une même clé : garder la dernière version reçue (ordre du fichier source)
 - Imputation : aucune
 
 Conversions :
@@ -86,24 +89,26 @@ Drapeaux sur les lignes retenues :
 
 | drapeau | lignes |
 |---|---|
-| temperature_c_manquant | 871 |
-| pressure_bar_manquant | 970 |
-| rotation_mean_rpm_manquant | 939 |
+| temperature_c_manquant | 883 |
+| pressure_bar_manquant | 982 |
+| rotation_mean_rpm_manquant | 949 |
+| version_la_plus_recente | 1340 |
 | temperature_c_borne | 26 |
-| temperature_c_atypique | 142 |
-| pressure_bar_borne | 31 |
-| pressure_bar_atypique | 1108 |
+| temperature_c_atypique | 143 |
+| pressure_bar_borne | 32 |
+| pressure_bar_atypique | 1116 |
 | voltage_mean_v_borne | 12 |
 | voltage_mean_v_atypique | 595 |
-| rotation_mean_rpm_borne | 117 |
-| rotation_mean_rpm_atypique | 725 |
-| pieces_sup_capacite | 36434 |
+| rotation_mean_rpm_borne | 119 |
+| rotation_mean_rpm_atypique | 731 |
+| pieces_sup_capacite | 36784 |
 
 ## maintenance
 
 - Renommages : aucun
 - Colonnes non reprises : `created_at` (aucune valeur dans la source), `updated_at` (aucune valeur dans la source)
-- Lignes Bronze : 115 → retenues : 115, copies : 0, conflits : 0, quarantaine : 0
+- Lignes Bronze : 115 → retenues : 115, copies : 0, remplacées : 0, conflits : 0, quarantaine : 0
+- Versions multiples d'une même clé : aucune règle, toutes les versions sortent
 - Imputation : aucune
 
 Conversions :

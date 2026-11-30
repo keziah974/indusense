@@ -1,11 +1,11 @@
 # Portrait du Bronze
 
-Produit le 2026-11-30 08:36 UTC (exécution `9a8643c4-f840-40ca-a9a8-885da0b065cb`), avant toute transformation.
+Produit le 2026-11-30 08:41 UTC (exécution `666b2ac7-c7b7-4cd9-bd7a-28b0d484fb1c`), avant toute transformation.
 
 ## machine
 
 - Fichier source : `machine.sql.txt`
-- Lots (`_batch_id`) : `0a0174d9-02d1-44c7-91dc-8a52f99e2a7c` (15 lignes)
+- Lots (`_batch_id`) : `90d8eedd-4404-47c4-bc86-16046c567c38` (15 lignes)
 - Lignes : 15
 - Hash répétés (copies exactes) : 0
 
@@ -26,7 +26,7 @@ Produit le 2026-11-30 08:36 UTC (exécution `9a8643c4-f840-40ca-a9a8-885da0b065c
 ## releves_incidents
 
 - Fichier source : `releves_incidents.csv`
-- Lots (`_batch_id`) : `0a0174d9-02d1-44c7-91dc-8a52f99e2a7c` (1245 lignes)
+- Lots (`_batch_id`) : `90d8eedd-4404-47c4-bc86-16046c567c38` (1245 lignes)
 - Lignes : 1245
 - Hash répétés (copies exactes) : 0
 
@@ -54,7 +54,7 @@ Produit le 2026-11-30 08:36 UTC (exécution `9a8643c4-f840-40ca-a9a8-885da0b065c
 ## telemetry
 
 - Fichier source : `telemetry.csv`
-- Lots (`_batch_id`) : `0a0174d9-02d1-44c7-91dc-8a52f99e2a7c` (135626 lignes)
+- Lots (`_batch_id`) : `90d8eedd-4404-47c4-bc86-16046c567c38` (135626 lignes)
 - Lignes : 135626
 - Hash répétés (copies exactes) : 0
 
@@ -71,7 +71,7 @@ Produit le 2026-11-30 08:36 UTC (exécution `9a8643c4-f840-40ca-a9a8-885da0b065c
 ## maintenance
 
 - Fichier source : `machine.sql.txt`
-- Lots (`_batch_id`) : `0a0174d9-02d1-44c7-91dc-8a52f99e2a7c` (115 lignes)
+- Lots (`_batch_id`) : `90d8eedd-4404-47c4-bc86-16046c567c38` (115 lignes)
 - Lignes : 115
 - Hash répétés (copies exactes) : 0
 
