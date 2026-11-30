@@ -1,6 +1,6 @@
 # Rapport de qualité Silver
 
-Exécution `65f9088e-4f3d-4a76-abf2-cdacb4ff23ed` du 2026-11-30 07:54 UTC, règles `v1`, lot Bronze `0a0174d9-02d1-44c7-91dc-8a52f99e2a7c`.
+Exécution `523b081b-87e9-4903-b240-4bd3bca643ff` du 2026-11-30 08:35 UTC, règles `v1`, lot Bronze `0a0174d9-02d1-44c7-91dc-8a52f99e2a7c`.
 
 ## Rapprochement Bronze → Silver
 
@@ -37,11 +37,15 @@ Détail par drapeau : voir `journal_transformations.md`.
 
 ## Graphiques
 
+Les graphiques à jour sont dans **Grafana** (http://localhost:3000, tableau de bord « InduSense Silver »).
+
+Images figées du premier passage (30/11/2026), non régénérées :
+
 ![Cases vides par machine](graphiques/manquants_par_machine.png)
 
 ![Conflits par machine](graphiques/conflits_par_machine.png)
 
 ![Distribution par machine](graphiques/boites_par_machine.png)
 
-![Série temporelle](graphiques/serie_MACH-03.png)
+![Série temporelle MACH-03](graphiques/serie_MACH-03.png)
 

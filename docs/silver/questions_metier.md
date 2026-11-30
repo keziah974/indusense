@@ -1,6 +1,6 @@
 # Questions au métier
 
-Exécution `65f9088e-4f3d-4a76-abf2-cdacb4ff23ed` du 2026-11-30 07:54 UTC, règles `v1`, lot Bronze `0a0174d9-02d1-44c7-91dc-8a52f99e2a7c`.
+Exécution `523b081b-87e9-4903-b240-4bd3bca643ff` du 2026-11-30 08:35 UTC, règles `v1`, lot Bronze `0a0174d9-02d1-44c7-91dc-8a52f99e2a7c`.
 
 | n° | sujet | constat | exemple ou question | impact | à qui | statut |
 |---|---|---|---|---|---|---|
@@ -11,6 +11,7 @@ Exécution `65f9088e-4f3d-4a76-abf2-cdacb4ff23ed` du 2026-11-30 07:54 UTC, règl
 | 5 | Unités | unités déduites du nom des colonnes (°C, bar, V, tr/min) | pression absolue ou relative ? | comparaisons et seuils faussés si l'unité est différente | Responsable maintenance | ouverte |
 | 6 | Capacité horaire | 36434 mesures dépassent `max_hourly_capacity_pieces` | que mesure exactement cette capacité ? | drapeau inutile ou vraie anomalie de production | Responsable production | ouverte |
 | 7 | Badges partagés | 698 incidents ont un badge associé à plusieurs noms | 5 badges partagés entre plusieurs noms | attribution des incidents aux opérateurs | Responsable production | ouverte |
-| 8 | Incidents à plusieurs types | 15 incidents ont 2 types cochés | normal ou erreur de saisie ? | comptage des incidents par type | Responsable maintenance | ouverte |
-| 9 | Maintenance sans incident | 90 interventions sans `related_incident_id` | vide = aucune panne à l'origine ? | lien entre incidents et maintenances | Responsable maintenance | ouverte |
-| 10 | Colonnes jamais remplies | `is_active`, `created_at`, `updated_at` sans valeur | une machine peut-elle être inactive ? | machines hors service non repérables | Responsable production | ouverte |
+| 8 | Incidents simultanés | 6 incidents ont la même machine et la même minute qu'un autre | INC-000986 et INC-000987 : MACH-13, 2026-03-26 15:11, même commentaire, deux opérateurs | une panne comptée deux fois ? | Responsable maintenance | ouverte |
+| 9 | Incidents à plusieurs types | 15 incidents ont 2 types cochés | normal ou erreur de saisie ? | comptage des incidents par type | Responsable maintenance | ouverte |
+| 10 | Maintenance sans incident | 90 interventions sans `related_incident_id` | vide = aucune panne à l'origine ? | lien entre incidents et maintenances | Responsable maintenance | ouverte |
+| 11 | Colonnes jamais remplies | `is_active`, `created_at`, `updated_at` sans valeur | une machine peut-elle être inactive ? | machines hors service non repérables | Responsable production | ouverte |

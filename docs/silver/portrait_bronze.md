@@ -1,6 +1,6 @@
 # Portrait du Bronze
 
-Produit le 2026-11-30 07:54 UTC (exécution `65f9088e-4f3d-4a76-abf2-cdacb4ff23ed`), avant toute transformation.
+Produit le 2026-11-30 08:35 UTC (exécution `523b081b-87e9-4903-b240-4bd3bca643ff`), avant toute transformation.
 
 ## machine
 
@@ -108,8 +108,6 @@ Produit le 2026-11-30 07:54 UTC (exécution `65f9088e-4f3d-4a76-abf2-cdacb4ff23e
 | MACH-13 | 61 | 109 | 0 | 37 | 0 |
 | MACH-14 | 57 | 53 | 0 | 53 | 0 |
 | MACH-15 | 63 | 57 | 0 | 85 | 0 |
-
-![Cases vides par machine](graphiques/manquants_par_machine.png)
 
 ## Télémétrie : clés (machine, heure) en double
 

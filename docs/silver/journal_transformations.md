@@ -1,6 +1,6 @@
 # Journal des transformations
 
-Exécution `65f9088e-4f3d-4a76-abf2-cdacb4ff23ed` du 2026-11-30 07:54 UTC, règles `v1`, lot Bronze `0a0174d9-02d1-44c7-91dc-8a52f99e2a7c`.
+Exécution `523b081b-87e9-4903-b240-4bd3bca643ff` du 2026-11-30 08:35 UTC, règles `v1`, lot Bronze `0a0174d9-02d1-44c7-91dc-8a52f99e2a7c`.
 
 ## machine
 
@@ -61,6 +61,7 @@ Drapeaux sur les lignes retenues :
 |---|---|
 | plusieurs_types | 15 |
 | badge_partage | 698 |
+| incident_simultane | 6 |
 
 ## telemetry
 
