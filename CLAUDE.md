@@ -22,6 +22,8 @@ données industrielles (télémétrie machines, relevés d'incidents, référent
   (`detect_charset`, `detect_separator`, `infer_type`, `sql_column_type`, `raw_sql_value`, `parse_sql_tables`).
 - `src/indusense/db.py` : `get_engine(schema)`, connexion PostgreSQL partagée (Bronze, Silver).
   Installé en mode éditable par `uv sync` : après une modification, redémarrer le kernel du notebook.
+- `docs/silver/` : documents de suivi du Silver (dictionnaire, journal, registres, questions métier, rapport, graphiques),
+  **versionnés** (demandé par le formateur), régénérés par `silver_transformation.ipynb`.
 - `artifacts/ingestion/identities/AAAAMMJJ/<fichier>_HHMMSS.md` : cartes d'identité générées
   (**non versionné**, recréé par le notebook)
 

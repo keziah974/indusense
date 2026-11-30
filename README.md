@@ -4,6 +4,7 @@ Pipeline de données pour la maintenance prédictive (architecture Bronze → Si
 
 - `identity_cards.ipynb` : cartes d'identité des fichiers sources (`datas/`)
 - `bronze_ingestion.ipynb` : ingestion des données brutes dans PostgreSQL (couche Bronze)
+- `silver_transformation.ipynb` : passage du Bronze au Silver (typage, doublons, qualité), documents de suivi dans `docs/silver/`
 
 ## Prérequis
 
@@ -73,6 +74,7 @@ docker compose exec db psql -U indusense_user -d indusense_db -c "select version
 ### 5. Lancer les notebooks
 
 Ouvrir le projet dans VS Code (`code .`), ouvrir un notebook, sélectionner le kernel `.venv` puis **Run All**.
+Ordre : `bronze_ingestion.ipynb` puis `silver_transformation.ipynb` (le Silver lit les tables du Bronze).
 
 ## Arrêter et nettoyer
 
