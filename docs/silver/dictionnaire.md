@@ -1,6 +1,6 @@
 # Dictionnaire Silver
 
-Exécution `666b2ac7-c7b7-4cd9-bd7a-28b0d484fb1c` du 2026-11-30 08:41 UTC, règles `v1`, lot Bronze `90d8eedd-4404-47c4-bc86-16046c567c38`.
+Exécution `483d7eeb-863f-463e-86a6-3aed99261055` du 2026-11-30 09:18 UTC, règles `v1`, lot Bronze `5df6887d-8895-44a4-8121-5c0506367a60`.
 
 ## silver.machine
 
@@ -80,17 +80,19 @@ Clé : `maintenance_id`
 
 ## Drapeaux
 
-| drapeau | règle |
-|---|---|
-| _manquant | case vide dans la source |
-| _invalide | texte non convertible dans le type du contrat |
-| _borne | valeur égale au min ou au max observé de la colonne, présente au moins 2 fois |
-| _atypique | écart à la médiane de la machine > 3.5 MAD |
-| pieces_sup_capacite | pièces produites > max_hourly_capacity_pieces de la machine |
-| machine_inconnue | machine_code absent du référentiel machine |
-| plusieurs_types | incident avec plusieurs types |
-| aucun_type | incident sans type |
-| badge_partage | badge associé à plusieurs noms d'opérateur |
-| incident_simultane | incident sur la même machine et à la même minute qu'un autre |
-| version_la_plus_recente | ligne gardée parmi plusieurs versions de la même clé (règle métier : la dernière reçue) |
-| incident_lie_inconnu | related_incident_id absent des incidents |
+Un drapeau qui commence par `_` est précédé du nom de la colonne (ex. `temperature_c_manquant`).
+
+| drapeau | table(s) | règle |
+|---|---|---|
+| `_manquant` | machine, releves_incidents, telemetry, maintenance | case vide dans la source |
+| `_invalide` | machine, releves_incidents, telemetry, maintenance | texte non convertible dans le type du contrat |
+| `_borne` | telemetry | valeur égale au min ou au max observé de la colonne, présente au moins 2 fois |
+| `_atypique` | telemetry | écart à la médiane de la machine > 3.5 MAD |
+| `pieces_sup_capacite` | telemetry | pièces produites > max_hourly_capacity_pieces de la machine |
+| `machine_inconnue` | releves_incidents, telemetry, maintenance | machine_code absent du référentiel machine |
+| `plusieurs_types` | releves_incidents | incident avec plusieurs types |
+| `aucun_type` | releves_incidents | incident sans type |
+| `badge_partage` | releves_incidents | badge associé à plusieurs noms d'opérateur |
+| `incident_simultane` | releves_incidents | incident sur la même machine et à la même minute qu'un autre |
+| `version_la_plus_recente` | telemetry | ligne gardée parmi plusieurs versions de la même clé (règle métier : la dernière reçue) |
+| `incident_lie_inconnu` | maintenance | related_incident_id absent des incidents |

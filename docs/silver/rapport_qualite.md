@@ -1,6 +1,6 @@
 # Rapport de qualité Silver
 
-Exécution `666b2ac7-c7b7-4cd9-bd7a-28b0d484fb1c` du 2026-11-30 08:41 UTC, règles `v1`, lot Bronze `90d8eedd-4404-47c4-bc86-16046c567c38`.
+Exécution `483d7eeb-863f-463e-86a6-3aed99261055` du 2026-11-30 09:18 UTC, règles `v1`, lot Bronze `5df6887d-8895-44a4-8121-5c0506367a60`.
 
 ## Rapprochement Bronze → Silver
 
@@ -8,10 +8,10 @@ Chaque ligne Bronze a un seul statut : Bronze = retenue + copie + remplacee + co
 
 | table | lot | Bronze | retenue | copie | remplacee | conflit | quarantaine |
 |---|---|---|---|---|---|---|---|
-| machine | 90d8eedd-4404-47c4-bc86-16046c567c38 | 15 | 15 | 0 | 0 | 0 | 0 |
-| maintenance | 90d8eedd-4404-47c4-bc86-16046c567c38 | 115 | 115 | 0 | 0 | 0 | 0 |
-| releves_incidents | 90d8eedd-4404-47c4-bc86-16046c567c38 | 1245 | 1245 | 0 | 0 | 0 | 0 |
-| telemetry | 90d8eedd-4404-47c4-bc86-16046c567c38 | 135626 | 134280 | 0 | 1346 | 0 | 0 |
+| machine | 5df6887d-8895-44a4-8121-5c0506367a60 | 15 | 15 | 0 | 0 | 0 | 0 |
+| maintenance | 5df6887d-8895-44a4-8121-5c0506367a60 | 115 | 115 | 0 | 0 | 0 | 0 |
+| releves_incidents | 5df6887d-8895-44a4-8121-5c0506367a60 | 1245 | 1245 | 0 | 0 | 0 | 0 |
+| telemetry | 5df6887d-8895-44a4-8121-5c0506367a60 | 135626 | 134280 | 0 | 1346 | 0 | 0 |
 
 ## Valeurs absentes dans le Silver
 
