@@ -1,0 +1,9 @@
+# Charge les tableaux de bord JSON versionnés dans monitoring/grafana/dashboards/
+apiVersion: 1
+providers:
+  - name: InduSense
+    folder: InduSense
+    type: file
+    allowUiUpdates: false
+    options:
+      path: /var/lib/grafana/dashboards

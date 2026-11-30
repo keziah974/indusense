@@ -42,8 +42,10 @@ et la coller dans `.env` :
 ANONYMISATION_SALT=<valeur générée>
 ```
 
-Le `.env` n'est jamais versionné (il est dans le `.gitignore`). Si les ports `5434` (PostgreSQL) ou `8081` (pgAdmin)
-sont déjà utilisés sur la machine, modifier `DB_PORT` et `GUI_PORT` dans le `.env`.
+Faire de même pour le mot de passe du compte de lecture de Grafana (`GRAFANA_DB_PASSWORD`).
+
+Le `.env` n'est jamais versionné (il est dans le `.gitignore`). Si les ports `5434` (PostgreSQL), `8081` (pgAdmin)
+ou `3000` (Grafana) sont déjà utilisés sur la machine, modifier `DB_PORT`, `GUI_PORT` ou `GRAFANA_PORT` dans le `.env`.
 
 ### 3. Lancer PostgreSQL et pgAdmin
 
@@ -51,8 +53,8 @@ sont déjà utilisés sur la machine, modifier `DB_PORT` et `GUI_PORT` dans le `
 docker compose up -d --wait db admin
 ```
 
-Seuls les services `db` (PostgreSQL) et `admin` (pgAdmin) sont utilisés pour l'instant ; les autres services du
-`docker-compose.yml` (Prometheus, Grafana…) ne sont pas lancés.
+Seuls les services `db` (PostgreSQL) et `admin` (pgAdmin) sont lancés à cette étape ; Grafana est lancé à l'étape 6,
+les autres services du `docker-compose.yml` (Prometheus, Alertmanager…) ne sont pas utilisés.
 
 Vérifier que la base répond :
 
@@ -76,10 +78,23 @@ docker compose exec db psql -U indusense_user -d indusense_db -c "select version
 Ouvrir le projet dans VS Code (`code .`), ouvrir un notebook, sélectionner le kernel `.venv` puis **Run All**.
 Ordre : `bronze_ingestion.ipynb` puis `silver_transformation.ipynb` (le Silver lit les tables du Bronze).
 
+### 6. Lancer Grafana (graphiques du Silver)
+
+Après avoir exécuté `silver_transformation.ipynb` (il crée le compte `grafana_reader`, en lecture seule sur le schéma `silver`) :
+
+```shell
+docker compose up -d --no-deps --wait grafana
+```
+
+`--no-deps` lance Grafana seul, sans Prometheus. Ouvrir http://localhost:3000 (ou le `GRAFANA_PORT` du `.env`),
+se connecter avec `GRAFANA_ADMIN_USER` / `GRAFANA_ADMIN_PASSWORD`, puis **Dashboards → InduSense → InduSense Silver**.
+
+La connexion à la base et le tableau de bord sont créés automatiquement à partir de `monitoring/grafana/` (versionné).
+
 ## Arrêter et nettoyer
 
 ```shell
-docker compose stop db admin          # arrêter (les données sont conservées)
+docker compose stop db admin grafana  # arrêter (les données sont conservées)
 docker compose down                   # supprimer les conteneurs (les données sont conservées)
 docker compose down -v                # supprimer aussi les volumes : la base est effacée
 ```

@@ -1,0 +1,582 @@
+{
+  "uid": "indusense-silver",
+  "title": "InduSense Silver",
+  "tags": [
+    "indusense",
+    "silver"
+  ],
+  "timezone": "utc",
+  "editable": false,
+  "schemaVersion": 39,
+  "version": 1,
+  "refresh": "",
+  "time": {
+    "from": "2025-06-01T00:00:00.000Z",
+    "to": "2026-06-09T00:00:00.000Z"
+  },
+  "templating": {
+    "list": [
+      {
+        "name": "machine",
+        "label": "Machine",
+        "type": "query",
+        "datasource": {
+          "type": "grafana-postgresql-datasource",
+          "uid": "indusense-silver"
+        },
+        "query": "SELECT machine_code FROM silver.machine ORDER BY 1",
+        "definition": "SELECT machine_code FROM silver.machine ORDER BY 1",
+        "refresh": 1,
+        "current": {
+          "text": "MACH-03",
+          "value": "MACH-03"
+        },
+        "includeAll": false,
+        "multi": false
+      }
+    ]
+  },
+  "annotations": {
+    "list": [
+      {
+        "name": "Maintenances",
+        "enable": true,
+        "iconColor": "green",
+        "datasource": {
+          "type": "grafana-postgresql-datasource",
+          "uid": "indusense-silver"
+        },
+        "target": {
+          "refId": "Anno",
+          "editorMode": "code",
+          "format": "table",
+          "rawQuery": true,
+          "rawSql": "SELECT maintenance_at AS time, maintenance_type || ' : ' || description AS text FROM silver.maintenance WHERE machine_code = '$machine' AND $__timeFilter(maintenance_at)"
+        }
+      }
+    ]
+  },
+  "panels": [
+    {
+      "id": 1,
+      "type": "row",
+      "title": "Mesures horaires de $machine (points rouges : valeurs atypiques, traits : maintenances)",
+      "collapsed": false,
+      "gridPos": {
+        "h": 1,
+        "w": 24,
+        "x": 0,
+        "y": 0
+      },
+      "panels": []
+    },
+    {
+      "id": 2,
+      "type": "timeseries",
+      "title": "Température (°C)",
+      "description": "Colonne `temperature_c` de silver.telemetry. Atypique : écart à la médiane de la machine > 3,5 MAD (drapeau `temperature_c_atypique`).",
+      "datasource": {
+        "type": "grafana-postgresql-datasource",
+        "uid": "indusense-silver"
+      },
+      "gridPos": {
+        "h": 8,
+        "w": 12,
+        "x": 0,
+        "y": 1
+      },
+      "targets": [
+        {
+          "refId": "A",
+          "datasource": {
+            "type": "grafana-postgresql-datasource",
+            "uid": "indusense-silver"
+          },
+          "editorMode": "code",
+          "format": "time_series",
+          "rawQuery": true,
+          "rawSql": "SELECT measured_at AS time, temperature_c AS mesure FROM silver.telemetry WHERE machine_code = '$machine' AND $__timeFilter(measured_at) ORDER BY 1"
+        },
+        {
+          "refId": "B",
+          "datasource": {
+            "type": "grafana-postgresql-datasource",
+            "uid": "indusense-silver"
+          },
+          "editorMode": "code",
+          "format": "time_series",
+          "rawQuery": true,
+          "rawSql": "SELECT measured_at AS time, temperature_c AS atypique FROM silver.telemetry WHERE machine_code = '$machine' AND $__timeFilter(measured_at) AND quality_flags LIKE '%temperature_c_atypique%' ORDER BY 1"
+        }
+      ],
+      "fieldConfig": {
+        "defaults": {
+          "custom": {
+            "lineWidth": 1,
+            "spanNulls": false,
+            "showPoints": "never"
+          }
+        },
+        "overrides": [
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "atypique"
+            },
+            "properties": [
+              {
+                "id": "custom.drawStyle",
+                "value": "points"
+              },
+              {
+                "id": "custom.pointSize",
+                "value": 6
+              },
+              {
+                "id": "custom.showPoints",
+                "value": "always"
+              },
+              {
+                "id": "color",
+                "value": {
+                  "mode": "fixed",
+                  "fixedColor": "red"
+                }
+              }
+            ]
+          }
+        ]
+      },
+      "options": {
+        "legend": {
+          "displayMode": "list",
+          "placement": "bottom"
+        },
+        "tooltip": {
+          "mode": "multi"
+        }
+      }
+    },
+    {
+      "id": 3,
+      "type": "timeseries",
+      "title": "Pression (bar)",
+      "description": "Colonne `pressure_bar` de silver.telemetry. Atypique : écart à la médiane de la machine > 3,5 MAD (drapeau `pressure_bar_atypique`).",
+      "datasource": {
+        "type": "grafana-postgresql-datasource",
+        "uid": "indusense-silver"
+      },
+      "gridPos": {
+        "h": 8,
+        "w": 12,
+        "x": 12,
+        "y": 1
+      },
+      "targets": [
+        {
+          "refId": "A",
+          "datasource": {
+            "type": "grafana-postgresql-datasource",
+            "uid": "indusense-silver"
+          },
+          "editorMode": "code",
+          "format": "time_series",
+          "rawQuery": true,
+          "rawSql": "SELECT measured_at AS time, pressure_bar AS mesure FROM silver.telemetry WHERE machine_code = '$machine' AND $__timeFilter(measured_at) ORDER BY 1"
+        },
+        {
+          "refId": "B",
+          "datasource": {
+            "type": "grafana-postgresql-datasource",
+            "uid": "indusense-silver"
+          },
+          "editorMode": "code",
+          "format": "time_series",
+          "rawQuery": true,
+          "rawSql": "SELECT measured_at AS time, pressure_bar AS atypique FROM silver.telemetry WHERE machine_code = '$machine' AND $__timeFilter(measured_at) AND quality_flags LIKE '%pressure_bar_atypique%' ORDER BY 1"
+        }
+      ],
+      "fieldConfig": {
+        "defaults": {
+          "custom": {
+            "lineWidth": 1,
+            "spanNulls": false,
+            "showPoints": "never"
+          }
+        },
+        "overrides": [
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "atypique"
+            },
+            "properties": [
+              {
+                "id": "custom.drawStyle",
+                "value": "points"
+              },
+              {
+                "id": "custom.pointSize",
+                "value": 6
+              },
+              {
+                "id": "custom.showPoints",
+                "value": "always"
+              },
+              {
+                "id": "color",
+                "value": {
+                  "mode": "fixed",
+                  "fixedColor": "red"
+                }
+              }
+            ]
+          }
+        ]
+      },
+      "options": {
+        "legend": {
+          "displayMode": "list",
+          "placement": "bottom"
+        },
+        "tooltip": {
+          "mode": "multi"
+        }
+      }
+    },
+    {
+      "id": 4,
+      "type": "timeseries",
+      "title": "Tension moyenne (V)",
+      "description": "Colonne `voltage_mean_v` de silver.telemetry. Atypique : écart à la médiane de la machine > 3,5 MAD (drapeau `voltage_mean_v_atypique`).",
+      "datasource": {
+        "type": "grafana-postgresql-datasource",
+        "uid": "indusense-silver"
+      },
+      "gridPos": {
+        "h": 8,
+        "w": 12,
+        "x": 0,
+        "y": 9
+      },
+      "targets": [
+        {
+          "refId": "A",
+          "datasource": {
+            "type": "grafana-postgresql-datasource",
+            "uid": "indusense-silver"
+          },
+          "editorMode": "code",
+          "format": "time_series",
+          "rawQuery": true,
+          "rawSql": "SELECT measured_at AS time, voltage_mean_v AS mesure FROM silver.telemetry WHERE machine_code = '$machine' AND $__timeFilter(measured_at) ORDER BY 1"
+        },
+        {
+          "refId": "B",
+          "datasource": {
+            "type": "grafana-postgresql-datasource",
+            "uid": "indusense-silver"
+          },
+          "editorMode": "code",
+          "format": "time_series",
+          "rawQuery": true,
+          "rawSql": "SELECT measured_at AS time, voltage_mean_v AS atypique FROM silver.telemetry WHERE machine_code = '$machine' AND $__timeFilter(measured_at) AND quality_flags LIKE '%voltage_mean_v_atypique%' ORDER BY 1"
+        }
+      ],
+      "fieldConfig": {
+        "defaults": {
+          "custom": {
+            "lineWidth": 1,
+            "spanNulls": false,
+            "showPoints": "never"
+          }
+        },
+        "overrides": [
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "atypique"
+            },
+            "properties": [
+              {
+                "id": "custom.drawStyle",
+                "value": "points"
+              },
+              {
+                "id": "custom.pointSize",
+                "value": 6
+              },
+              {
+                "id": "custom.showPoints",
+                "value": "always"
+              },
+              {
+                "id": "color",
+                "value": {
+                  "mode": "fixed",
+                  "fixedColor": "red"
+                }
+              }
+            ]
+          }
+        ]
+      },
+      "options": {
+        "legend": {
+          "displayMode": "list",
+          "placement": "bottom"
+        },
+        "tooltip": {
+          "mode": "multi"
+        }
+      }
+    },
+    {
+      "id": 5,
+      "type": "timeseries",
+      "title": "Rotation moyenne (tr/min)",
+      "description": "Colonne `rotation_mean_rpm` de silver.telemetry. Atypique : écart à la médiane de la machine > 3,5 MAD (drapeau `rotation_mean_rpm_atypique`).",
+      "datasource": {
+        "type": "grafana-postgresql-datasource",
+        "uid": "indusense-silver"
+      },
+      "gridPos": {
+        "h": 8,
+        "w": 12,
+        "x": 12,
+        "y": 9
+      },
+      "targets": [
+        {
+          "refId": "A",
+          "datasource": {
+            "type": "grafana-postgresql-datasource",
+            "uid": "indusense-silver"
+          },
+          "editorMode": "code",
+          "format": "time_series",
+          "rawQuery": true,
+          "rawSql": "SELECT measured_at AS time, rotation_mean_rpm AS mesure FROM silver.telemetry WHERE machine_code = '$machine' AND $__timeFilter(measured_at) ORDER BY 1"
+        },
+        {
+          "refId": "B",
+          "datasource": {
+            "type": "grafana-postgresql-datasource",
+            "uid": "indusense-silver"
+          },
+          "editorMode": "code",
+          "format": "time_series",
+          "rawQuery": true,
+          "rawSql": "SELECT measured_at AS time, rotation_mean_rpm AS atypique FROM silver.telemetry WHERE machine_code = '$machine' AND $__timeFilter(measured_at) AND quality_flags LIKE '%rotation_mean_rpm_atypique%' ORDER BY 1"
+        }
+      ],
+      "fieldConfig": {
+        "defaults": {
+          "custom": {
+            "lineWidth": 1,
+            "spanNulls": false,
+            "showPoints": "never"
+          }
+        },
+        "overrides": [
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "atypique"
+            },
+            "properties": [
+              {
+                "id": "custom.drawStyle",
+                "value": "points"
+              },
+              {
+                "id": "custom.pointSize",
+                "value": 6
+              },
+              {
+                "id": "custom.showPoints",
+                "value": "always"
+              },
+              {
+                "id": "color",
+                "value": {
+                  "mode": "fixed",
+                  "fixedColor": "red"
+                }
+              }
+            ]
+          }
+        ]
+      },
+      "options": {
+        "legend": {
+          "displayMode": "list",
+          "placement": "bottom"
+        },
+        "tooltip": {
+          "mode": "multi"
+        }
+      }
+    },
+    {
+      "id": 6,
+      "type": "row",
+      "title": "Qualité du Silver (toutes machines)",
+      "collapsed": false,
+      "gridPos": {
+        "h": 1,
+        "w": 24,
+        "x": 0,
+        "y": 17
+      },
+      "panels": []
+    },
+    {
+      "id": 7,
+      "type": "table",
+      "title": "Rapprochement Bronze → Silver",
+      "description": "Lignes Bronze = retenues + non retenues (copies, conflits, quarantaine : voir silver.lignes_non_retenues).",
+      "datasource": {
+        "type": "grafana-postgresql-datasource",
+        "uid": "indusense-silver"
+      },
+      "gridPos": {
+        "h": 7,
+        "w": 12,
+        "x": 0,
+        "y": 18
+      },
+      "targets": [
+        {
+          "refId": "A",
+          "datasource": {
+            "type": "grafana-postgresql-datasource",
+            "uid": "indusense-silver"
+          },
+          "editorMode": "code",
+          "format": "table",
+          "rawQuery": true,
+          "rawSql": "WITH retenues AS (\n  SELECT 'machine' AS \"table\", count(*) AS n FROM silver.machine\n  UNION ALL SELECT 'releves_incidents', count(*) FROM silver.releves_incidents\n  UNION ALL SELECT 'telemetry', count(*) FROM silver.telemetry\n  UNION ALL SELECT 'maintenance', count(*) FROM silver.maintenance\n), ecartees AS (SELECT \"table\", count(*) AS n FROM silver.lignes_non_retenues GROUP BY 1)\nSELECT r.\"table\", r.n + coalesce(e.n, 0) AS \"lignes Bronze\", r.n AS retenues, coalesce(e.n, 0) AS \"non retenues\"\nFROM retenues r LEFT JOIN ecartees e USING (\"table\") ORDER BY 1"
+        }
+      ]
+    },
+    {
+      "id": 8,
+      "type": "barchart",
+      "title": "Télémétrie : lignes en conflit par machine",
+      "description": "Même machine et même heure, mesures différentes : toutes les versions sont hors du Silver, en attente d'une règle métier.",
+      "datasource": {
+        "type": "grafana-postgresql-datasource",
+        "uid": "indusense-silver"
+      },
+      "gridPos": {
+        "h": 7,
+        "w": 12,
+        "x": 12,
+        "y": 18
+      },
+      "targets": [
+        {
+          "refId": "A",
+          "datasource": {
+            "type": "grafana-postgresql-datasource",
+            "uid": "indusense-silver"
+          },
+          "editorMode": "code",
+          "format": "table",
+          "rawQuery": true,
+          "rawSql": "SELECT split_part(cle, ' | ', 1) AS machine, count(*) AS \"lignes en conflit\"\nFROM silver.lignes_non_retenues WHERE \"table\" = 'telemetry' AND motif = 'conflit' GROUP BY 1 ORDER BY 1"
+        }
+      ],
+      "options": {
+        "xTickLabelRotation": -45,
+        "legend": {
+          "showLegend": false
+        }
+      }
+    },
+    {
+      "id": 9,
+      "type": "barchart",
+      "title": "Télémétrie : valeurs absentes par machine",
+      "description": "Cases vides dans la source, non estimées (pas d'imputation au Silver).",
+      "datasource": {
+        "type": "grafana-postgresql-datasource",
+        "uid": "indusense-silver"
+      },
+      "gridPos": {
+        "h": 8,
+        "w": 12,
+        "x": 0,
+        "y": 25
+      },
+      "targets": [
+        {
+          "refId": "A",
+          "datasource": {
+            "type": "grafana-postgresql-datasource",
+            "uid": "indusense-silver"
+          },
+          "editorMode": "code",
+          "format": "table",
+          "rawQuery": true,
+          "rawSql": "SELECT machine_code AS machine,\n       count(*) FILTER (WHERE temperature_c IS NULL) AS temperature_c,\n       count(*) FILTER (WHERE pressure_bar IS NULL) AS pressure_bar,\n       count(*) FILTER (WHERE rotation_mean_rpm IS NULL) AS rotation_mean_rpm\nFROM silver.telemetry GROUP BY 1 ORDER BY 1"
+        }
+      ],
+      "options": {
+        "stacking": "normal",
+        "xTickLabelRotation": -45
+      },
+      "fieldConfig": {
+        "defaults": {},
+        "overrides": []
+      }
+    },
+    {
+      "id": 10,
+      "type": "barchart",
+      "title": "Drapeaux de qualité (lignes concernées)",
+      "description": "Les drapeaux signalent sans supprimer : voir docs/silver/dictionnaire.md pour les règles.",
+      "datasource": {
+        "type": "grafana-postgresql-datasource",
+        "uid": "indusense-silver"
+      },
+      "gridPos": {
+        "h": 8,
+        "w": 12,
+        "x": 12,
+        "y": 25
+      },
+      "targets": [
+        {
+          "refId": "A",
+          "datasource": {
+            "type": "grafana-postgresql-datasource",
+            "uid": "indusense-silver"
+          },
+          "editorMode": "code",
+          "format": "table",
+          "rawQuery": true,
+          "rawSql": "SELECT drapeau, count(*) AS lignes FROM (\n  SELECT unnest(string_to_array(quality_flags, ';')) AS drapeau FROM silver.telemetry WHERE quality_flags <> ''\n  UNION ALL SELECT unnest(string_to_array(quality_flags, ';')) FROM silver.releves_incidents WHERE quality_flags <> ''\n  UNION ALL SELECT unnest(string_to_array(quality_flags, ';')) FROM silver.maintenance WHERE quality_flags <> ''\n  UNION ALL SELECT unnest(string_to_array(quality_flags, ';')) FROM silver.machine WHERE quality_flags <> ''\n) f GROUP BY 1 ORDER BY 2 DESC"
+        }
+      ],
+      "options": {
+        "orientation": "horizontal",
+        "legend": {
+          "showLegend": false
+        }
+      },
+      "fieldConfig": {
+        "defaults": {
+          "custom": {
+            "scaleDistribution": {
+              "type": "log",
+              "log": 10
+            }
+          }
+        },
+        "overrides": []
+      }
+    }
+  ]
+}

@@ -11,6 +11,9 @@ données industrielles (télémétrie machines, relevés d'incidents, référent
 - PostgreSQL 15 + pgAdmin via `docker compose up -d db admin` (seuls services utilisés ;
   Prometheus/Grafana du compose ne sont pas lancés). Base sur `localhost:5434`, pgAdmin sur `localhost:8081`.
 - Connexion Python : SQLAlchemy + psycopg 3, variables lues dans `.env` avec python-dotenv.
+- Grafana : `docker compose up -d --no-deps grafana` (sans Prometheus). Provisioning versionné dans `monitoring/grafana/`
+  (datasource PostgreSQL + tableau de bord JSON). Compte `grafana_reader` en lecture seule sur `silver`,
+  créé par `silver_transformation.ipynb` ; seules `DB_NAME`, `GRAFANA_DB_USER`, `GRAFANA_DB_PASSWORD` sont passées au conteneur.
 - `.env` (créé depuis `env.sample`) contient le sel `ANONYMISATION_SALT` : **jamais versionné**, jamais affiché.
 
 ## Structure

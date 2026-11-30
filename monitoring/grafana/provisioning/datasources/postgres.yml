@@ -1,0 +1,17 @@
+# Connexion de Grafana à PostgreSQL, avec le compte en lecture seule sur le schéma silver.
+# Les valeurs ${...} viennent des variables transmises au conteneur (docker-compose.yml, lues dans .env).
+apiVersion: 1
+datasources:
+  - name: InduSense Silver
+    uid: indusense-silver
+    type: grafana-postgresql-datasource
+    url: db:5432
+    user: ${GRAFANA_DB_USER}
+    isDefault: true
+    editable: false
+    jsonData:
+      database: ${DB_NAME}
+      sslmode: disable
+      postgresVersion: 1500
+    secureJsonData:
+      password: ${GRAFANA_DB_PASSWORD}
