@@ -14,6 +14,9 @@ données industrielles (télémétrie machines, relevés d'incidents, référent
 - Grafana : `docker compose up -d --no-deps grafana` (sans Prometheus). Provisioning versionné dans `monitoring/grafana/`
   (datasource PostgreSQL + tableau de bord JSON). Compte `grafana_reader` en lecture seule sur `silver`,
   créé par `silver_transformation.ipynb` ; seules `DB_NAME`, `GRAFANA_DB_USER`, `GRAFANA_DB_PASSWORD` sont passées au conteneur.
+- Gold : `data/gold/gold.parquet` écrit par `gold_dataset.ipynb` (pyarrow), versionné par **DVC** (`uv run dvc ...`),
+  réserve locale `../dvc_gold_store` déclarée en chemin relatif dans `.dvc/config.local` (non versionné ; un chemin absolu
+  avec accents fait planter DVC). Versions nommées par tags Git `gold-vN`.
 - `.env` (créé depuis `env.sample`) contient le sel `ANONYMISATION_SALT` : **jamais versionné**, jamais affiché.
 
 ## Structure
@@ -27,6 +30,7 @@ données industrielles (télémétrie machines, relevés d'incidents, référent
   Installé en mode éditable par `uv sync` : après une modification, redémarrer le kernel du notebook.
 - `docs/silver/` : documents de suivi du Silver (dictionnaire, journal, registres, questions métier, rapport, graphiques),
   **versionnés** (demandé par le formateur), régénérés par `silver_transformation.ipynb`.
+- `docs/gold/` : dictionnaire, rapport et questions métier du Gold, **versionnés**, régénérés par `gold_dataset.ipynb`.
 - `artifacts/ingestion/identities/AAAAMMJJ/<fichier>_HHMMSS.md` : cartes d'identité générées
   (**non versionné**, recréé par le notebook)
 

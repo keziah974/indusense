@@ -5,6 +5,8 @@ Pipeline de données pour la maintenance prédictive (architecture Bronze → Si
 - `identity_cards.ipynb` : cartes d'identité des fichiers sources (`datas/`)
 - `bronze_ingestion.ipynb` : ingestion des données brutes dans PostgreSQL (couche Bronze)
 - `silver_transformation.ipynb` : passage du Bronze au Silver (typage, doublons, qualité), documents de suivi dans `docs/silver/`
+- `gold_dataset.ipynb` : passage du Silver au Gold (variables, cible, découpage), export `data/gold/gold.parquet` versionné par DVC,
+  documents de suivi dans `docs/gold/`
 
 ## Prérequis
 
@@ -76,7 +78,7 @@ docker compose exec db psql -U indusense_user -d indusense_db -c "select version
 ### 5. Lancer les notebooks
 
 Ouvrir le projet dans VS Code (`code .`), ouvrir un notebook, sélectionner le kernel `.venv` puis **Run All**.
-Ordre : `bronze_ingestion.ipynb` puis `silver_transformation.ipynb` (le Silver lit les tables du Bronze).
+Ordre : `bronze_ingestion.ipynb`, `silver_transformation.ipynb` puis `gold_dataset.ipynb` (chaque couche lit la précédente).
 
 ### 6. Lancer Grafana (graphiques du Silver)
 
@@ -90,6 +92,40 @@ docker compose up -d --no-deps --wait grafana
 se connecter avec `GRAFANA_ADMIN_USER` / `GRAFANA_ADMIN_PASSWORD`, puis **Dashboards → InduSense → InduSense Silver**.
 
 La connexion à la base et le tableau de bord sont créés automatiquement à partir de `monitoring/grafana/` (versionné).
+
+### 7. Versionner le Gold avec DVC
+
+Le Parquet (`data/gold/gold.parquet`) n'est pas dans Git : Git garde le pointeur `data/gold/gold.parquet.dvc` (empreinte MD5),
+DVC garde le fichier dans son cache et dans une réserve locale `../dvc_gold_store` (à côté du dépôt).
+
+Première fois après un clone, déclarer la réserve (configuration propre à la machine, non versionnée) :
+
+```shell
+mkdir -p ../dvc_gold_store
+uv run dvc remote add --local -d reserve_locale ../dvc_gold_store
+```
+
+Après une exécution de `gold_dataset.ipynb` qui change le Parquet :
+
+```shell
+uv run dvc add data/gold/gold.parquet
+uv run dvc push
+git add data/gold/gold.parquet.dvc docs/gold
+git commit -m "Gold : <ce qui a changé et pourquoi>"
+git tag gold-v2
+```
+
+Revenir à une version puis à la dernière :
+
+```shell
+git switch --detach gold-v1
+uv run dvc checkout      # ou dvc pull si le cache ne l'a plus
+git switch main
+uv run dvc checkout
+```
+
+La réserve est sur le même disque : c'est une démonstration locale, pas une sauvegarde. Sur une autre machine,
+la réserve est vide : relancer les notebooks recrée le même Parquet (même empreinte MD5).
 
 ## Arrêter et nettoyer
 
