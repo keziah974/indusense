@@ -17,6 +17,9 @@ données industrielles (télémétrie machines, relevés d'incidents, référent
 - Gold : `data/gold/gold.parquet` écrit par `gold_dataset.ipynb` (pyarrow), versionné par **DVC** (`uv run dvc ...`),
   réserve locale `../dvc_gold_store` déclarée en chemin relatif dans `.dvc/config.local` (non versionné ; un chemin absolu
   avec accents fait planter DVC). Versions nommées par tags Git `gold-vN`.
+- B5 : `b5_prediction_panne.ipynb` (scikit-learn, XGBoost ; macOS : `brew install libomp`). Gold formateur dans
+  `data/raw/` (ignoré par Git). Sa cible `label_failure_next_*` inclut l'heure en cours (fuite) : cible corrigée
+  `future_incident_count_24h − incident_count_1h > 0` + purge des lignes à cheval sur deux splits.
 - `.env` (créé depuis `env.sample`) contient le sel `ANONYMISATION_SALT` : **jamais versionné**, jamais affiché.
 
 ## Structure

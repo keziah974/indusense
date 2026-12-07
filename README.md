@@ -7,12 +7,15 @@ Pipeline de données pour la maintenance prédictive (architecture Bronze → Si
 - `silver_transformation.ipynb` : passage du Bronze au Silver (typage, doublons, qualité), documents de suivi dans `docs/silver/`
 - `gold_dataset.ipynb` : passage du Silver au Gold (variables, cible, découpage), export `data/gold/gold.parquet` versionné par DVC,
   documents de suivi dans `docs/gold/`
+- `b5_prediction_panne.ipynb` : premier modèle de prédiction de panne (régression logistique et XGBoost) sur le Gold du formateur
+  (`data/raw/indusense_gold.parquet`, téléchargé depuis Hugging Face si absent, non versionné) et sur notre Gold
 
 ## Prérequis
 
 - [uv](https://docs.astral.sh/uv/)
 - [Docker](https://docs.docker.com/get-docker/) avec Docker Compose
 - VS Code avec les extensions Python et Jupyter
+- macOS : `brew install libomp` (bibliothèque OpenMP nécessaire à XGBoost)
 
 ## Installation
 
@@ -78,7 +81,8 @@ docker compose exec db psql -U indusense_user -d indusense_db -c "select version
 ### 5. Lancer les notebooks
 
 Ouvrir le projet dans VS Code (`code .`), ouvrir un notebook, sélectionner le kernel `.venv` puis **Run All**.
-Ordre : `bronze_ingestion.ipynb`, `silver_transformation.ipynb` puis `gold_dataset.ipynb` (chaque couche lit la précédente).
+Ordre : `bronze_ingestion.ipynb`, `silver_transformation.ipynb` puis `gold_dataset.ipynb` (chaque couche lit la précédente),
+enfin `b5_prediction_panne.ipynb` (lit les deux Gold ; le nôtre via `uv run dvc pull` s'il n'est pas déjà présent).
 
 ### 6. Lancer Grafana (graphiques du Silver)
 

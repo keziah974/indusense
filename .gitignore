@@ -18,3 +18,6 @@ artifacts/
 
 # Configuration locale : contient le sel d'anonymisation, jamais versionné
 .env
+
+# Gold du formateur (Hugging Face) : téléchargé par b5_prediction_panne.ipynb
+data/raw/
