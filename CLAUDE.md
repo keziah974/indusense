@@ -20,6 +20,9 @@ données industrielles (télémétrie machines, relevés d'incidents, référent
 - B5 : `b5_prediction_panne.ipynb` (scikit-learn, XGBoost ; macOS : `brew install libomp`). Gold formateur dans
   `data/raw/` (ignoré par Git). Sa cible `label_failure_next_*` inclut l'heure en cours (fuite) : cible corrigée
   `future_incident_count_24h − incident_count_1h > 0` + purge des lignes à cheval sur deux splits.
+- Grafana lit aussi `gold.dataset` (copie du Parquet, écrite par `gold_dataset.ipynb`) et `ml.scores` / `ml.predictions`
+  (écrits par `b5_prediction_panne.ipynb`). Lecture accordée par `grant_read(engine, schema)` de `src/indusense/db.py`.
+  Tableaux de bord `indusense_gold.json` et `indusense_b5.json` dans `monitoring/grafana/dashboards/`.
 - `.env` (créé depuis `env.sample`) contient le sel `ANONYMISATION_SALT` : **jamais versionné**, jamais affiché.
 
 ## Structure
@@ -29,7 +32,8 @@ données industrielles (télémétrie machines, relevés d'incidents, référent
 - `*.ipynb` : notebooks à la racine, au même niveau que `datas/`
 - `src/indusense/profiling.py` : fonctions de lecture et de typage partagées par les notebooks
   (`detect_charset`, `detect_separator`, `infer_type`, `sql_column_type`, `raw_sql_value`, `parse_sql_tables`).
-- `src/indusense/db.py` : `get_engine(schema)`, connexion PostgreSQL partagée (Bronze, Silver).
+- `src/indusense/db.py` : `get_engine(schema)`, connexion PostgreSQL partagée (Bronze, Silver, Gold, ml) ;
+  `grant_read(engine, schema)`, lecture seule pour `grafana_reader`.
   Installé en mode éditable par `uv sync` : après une modification, redémarrer le kernel du notebook.
 - `docs/silver/` : documents de suivi du Silver (dictionnaire, journal, registres, questions métier, rapport, graphiques),
   **versionnés** (demandé par le formateur), régénérés par `silver_transformation.ipynb`.
