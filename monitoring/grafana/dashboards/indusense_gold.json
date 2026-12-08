@@ -1,0 +1,350 @@
+{
+ "uid": "indusense-gold",
+ "title": "InduSense Gold",
+ "tags": [
+  "indusense",
+  "gold"
+ ],
+ "timezone": "utc",
+ "editable": false,
+ "schemaVersion": 39,
+ "version": 1,
+ "refresh": "",
+ "time": {
+  "from": "2025-06-01T00:00:00.000Z",
+  "to": "2026-06-09T00:00:00.000Z"
+ },
+ "templating": {
+  "list": [
+   {
+    "name": "machine",
+    "label": "Machine",
+    "type": "query",
+    "datasource": {
+     "type": "grafana-postgresql-datasource",
+     "uid": "indusense-silver"
+    },
+    "query": "SELECT DISTINCT machine_code FROM gold.dataset ORDER BY 1",
+    "definition": "SELECT DISTINCT machine_code FROM gold.dataset ORDER BY 1",
+    "refresh": 1,
+    "current": {
+     "text": "MACH-03",
+     "value": "MACH-03"
+    },
+    "includeAll": false,
+    "multi": false
+   }
+  ]
+ },
+ "annotations": {
+  "list": [
+   {
+    "name": "Incidents réels",
+    "enable": true,
+    "iconColor": "red",
+    "datasource": {
+     "type": "grafana-postgresql-datasource",
+     "uid": "indusense-silver"
+    },
+    "target": {
+     "refId": "Anno",
+     "datasource": {
+      "type": "grafana-postgresql-datasource",
+      "uid": "indusense-silver"
+     },
+     "editorMode": "code",
+     "format": "table",
+     "rawQuery": true,
+     "rawSql": "SELECT occurred_at AS time, 'Incident ' || incident_id || ' (sévérité ' || severity || ')' AS text FROM silver.releves_incidents WHERE machine_code = '$machine' AND $__timeFilter(occurred_at)"
+    }
+   }
+  ]
+ },
+ "panels": [
+  {
+   "id": 1,
+   "type": "row",
+   "title": "Vue d'ensemble du Gold (gold.dataset, copie du Parquet gold-v1)",
+   "collapsed": false,
+   "gridPos": {
+    "h": 1,
+    "w": 24,
+    "x": 0,
+    "y": 0
+   },
+   "panels": []
+  },
+  {
+   "id": 2,
+   "type": "table",
+   "title": "Lignes et taux de panne par ensemble",
+   "description": "Découpage chronologique : train à partir du 01/06/2025, validation du 01/02/2026, test du 01/04/2026. Cible : au moins un incident dans les 24 h qui suivent predicted_at.",
+   "datasource": {
+    "type": "grafana-postgresql-datasource",
+    "uid": "indusense-silver"
+   },
+   "gridPos": {
+    "h": 6,
+    "w": 10,
+    "x": 0,
+    "y": 1
+   },
+   "targets": [
+    {
+     "refId": "A",
+     "datasource": {
+      "type": "grafana-postgresql-datasource",
+      "uid": "indusense-silver"
+     },
+     "editorMode": "code",
+     "format": "table",
+     "rawQuery": true,
+     "rawSql": "SELECT split AS ensemble, min(predicted_at)::date AS debut, max(predicted_at)::date AS fin, count(*) AS lignes,\n       sum(label) AS \"label = 1\", round(100 * avg(label), 1) AS \"taux de panne (%)\"\nFROM gold.dataset GROUP BY split ORDER BY min(predicted_at)"
+    }
+   ]
+  },
+  {
+   "id": 3,
+   "type": "barchart",
+   "title": "Taux de panne par machine (%)",
+   "description": "Part des heures suivies d'au moins un incident dans les 24 h, toutes périodes confondues.",
+   "datasource": {
+    "type": "grafana-postgresql-datasource",
+    "uid": "indusense-silver"
+   },
+   "gridPos": {
+    "h": 6,
+    "w": 14,
+    "x": 10,
+    "y": 1
+   },
+   "targets": [
+    {
+     "refId": "A",
+     "datasource": {
+      "type": "grafana-postgresql-datasource",
+      "uid": "indusense-silver"
+     },
+     "editorMode": "code",
+     "format": "table",
+     "rawQuery": true,
+     "rawSql": "SELECT machine_code AS machine, round(100 * avg(label), 1) AS \"taux de panne (%)\"\nFROM gold.dataset GROUP BY 1 ORDER BY 1"
+    }
+   ],
+   "options": {
+    "xTickLabelRotation": -45,
+    "showValue": "auto"
+   }
+  },
+  {
+   "id": 4,
+   "type": "table",
+   "title": "Ce qui distingue les heures avant une panne (train)",
+   "description": "Moyennes de quelques variables selon la cible, calculées sur le train seulement. Un écart marqué indique une variable utile au modèle.",
+   "datasource": {
+    "type": "grafana-postgresql-datasource",
+    "uid": "indusense-silver"
+   },
+   "gridPos": {
+    "h": 5,
+    "w": 24,
+    "x": 0,
+    "y": 7
+   },
+   "targets": [
+    {
+     "refId": "A",
+     "datasource": {
+      "type": "grafana-postgresql-datasource",
+      "uid": "indusense-silver"
+     },
+     "editorMode": "code",
+     "format": "table",
+     "rawQuery": true,
+     "rawSql": "SELECT CASE label WHEN 1 THEN 'panne dans les 24 h' ELSE 'pas de panne' END AS cible, count(*) AS lignes,\n       round(avg(incidents_24h)::numeric, 2) AS \"incidents sur 24 h\",\n       round(avg(incidents_7d)::numeric, 2) AS \"incidents sur 7 j\",\n       round(avg(hours_since_incident)::numeric, 0) AS \"heures depuis le dernier incident\",\n       round(avg(hours_since_maintenance)::numeric, 0) AS \"heures depuis la maintenance\",\n       round(avg(temperature_c_max_24h)::numeric, 2) AS \"température max 24 h (°C)\",\n       round(avg(pressure_bar_std_24h)::numeric, 3) AS \"écart-type pression 24 h\"\nFROM gold.dataset WHERE split = 'train' GROUP BY label ORDER BY label DESC"
+    }
+   ]
+  },
+  {
+   "id": 5,
+   "type": "row",
+   "title": "Machine $machine : variables et cible heure par heure (traits rouges : incidents réels)",
+   "collapsed": false,
+   "gridPos": {
+    "h": 1,
+    "w": 24,
+    "x": 0,
+    "y": 12
+   },
+   "panels": []
+  },
+  {
+   "id": 6,
+   "type": "timeseries",
+   "title": "Température sur 24 h et cible",
+   "description": "Moyenne et maximum de la température sur les 24 dernières heures (axe gauche) ; zone orange : label = 1, un incident suit dans les 24 h (axe droit).",
+   "datasource": {
+    "type": "grafana-postgresql-datasource",
+    "uid": "indusense-silver"
+   },
+   "gridPos": {
+    "h": 9,
+    "w": 12,
+    "x": 0,
+    "y": 13
+   },
+   "targets": [
+    {
+     "refId": "A",
+     "datasource": {
+      "type": "grafana-postgresql-datasource",
+      "uid": "indusense-silver"
+     },
+     "editorMode": "code",
+     "format": "time_series",
+     "rawQuery": true,
+     "rawSql": "SELECT predicted_at AS time, temperature_c_mean_24h AS \"moyenne 24 h\", temperature_c_max_24h AS \"max 24 h\",\n       label AS \"panne dans les 24 h\"\nFROM gold.dataset WHERE machine_code = '$machine' AND $__timeFilter(predicted_at) ORDER BY 1"
+    }
+   ],
+   "fieldConfig": {
+    "defaults": {
+     "custom": {
+      "lineWidth": 1,
+      "spanNulls": false,
+      "showPoints": "never"
+     }
+    },
+    "overrides": [
+     {
+      "matcher": {
+       "id": "byName",
+       "options": "panne dans les 24 h"
+      },
+      "properties": [
+       {
+        "id": "custom.axisPlacement",
+        "value": "right"
+       },
+       {
+        "id": "custom.lineInterpolation",
+        "value": "stepAfter"
+       },
+       {
+        "id": "custom.fillOpacity",
+        "value": 25
+       },
+       {
+        "id": "min",
+        "value": 0
+       },
+       {
+        "id": "max",
+        "value": 1
+       },
+       {
+        "id": "color",
+        "value": {
+         "mode": "fixed",
+         "fixedColor": "orange"
+        }
+       }
+      ]
+     }
+    ]
+   },
+   "options": {
+    "legend": {
+     "displayMode": "list",
+     "placement": "bottom"
+    },
+    "tooltip": {
+     "mode": "multi"
+    }
+   }
+  },
+  {
+   "id": 7,
+   "type": "timeseries",
+   "title": "Historique d'incidents et cible",
+   "description": "Incidents des dernières 24 h et des 7 derniers jours (axe gauche), la variable la plus utilisée par les modèles ; zone orange : label = 1 (axe droit).",
+   "datasource": {
+    "type": "grafana-postgresql-datasource",
+    "uid": "indusense-silver"
+   },
+   "gridPos": {
+    "h": 9,
+    "w": 12,
+    "x": 12,
+    "y": 13
+   },
+   "targets": [
+    {
+     "refId": "A",
+     "datasource": {
+      "type": "grafana-postgresql-datasource",
+      "uid": "indusense-silver"
+     },
+     "editorMode": "code",
+     "format": "time_series",
+     "rawQuery": true,
+     "rawSql": "SELECT predicted_at AS time, incidents_24h AS \"incidents 24 h\", incidents_7d AS \"incidents 7 j\",\n       label AS \"panne dans les 24 h\"\nFROM gold.dataset WHERE machine_code = '$machine' AND $__timeFilter(predicted_at) ORDER BY 1"
+    }
+   ],
+   "fieldConfig": {
+    "defaults": {
+     "custom": {
+      "lineWidth": 1,
+      "spanNulls": false,
+      "showPoints": "never"
+     }
+    },
+    "overrides": [
+     {
+      "matcher": {
+       "id": "byName",
+       "options": "panne dans les 24 h"
+      },
+      "properties": [
+       {
+        "id": "custom.axisPlacement",
+        "value": "right"
+       },
+       {
+        "id": "custom.lineInterpolation",
+        "value": "stepAfter"
+       },
+       {
+        "id": "custom.fillOpacity",
+        "value": 25
+       },
+       {
+        "id": "min",
+        "value": 0
+       },
+       {
+        "id": "max",
+        "value": 1
+       },
+       {
+        "id": "color",
+        "value": {
+         "mode": "fixed",
+         "fixedColor": "orange"
+        }
+       }
+      ]
+     }
+    ]
+   },
+   "options": {
+    "legend": {
+     "displayMode": "list",
+     "placement": "bottom"
+    },
+    "tooltip": {
+     "mode": "multi"
+    }
+   }
+  }
+ ]
+}

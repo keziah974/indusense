@@ -15,3 +15,11 @@ def get_engine(schema):
     with engine.begin() as conn:
         conn.execute(text(f'CREATE SCHEMA IF NOT EXISTS "{schema}"'))
     return engine
+
+
+def grant_read(engine, schema):
+    """Donne au compte Grafana (créé par silver_transformation.ipynb) la lecture seule des tables du schéma."""
+    user = os.environ["GRAFANA_DB_USER"]
+    with engine.begin() as conn:
+        conn.execute(text(f'GRANT USAGE ON SCHEMA "{schema}" TO "{user}"'))
+        conn.execute(text(f'GRANT SELECT ON ALL TABLES IN SCHEMA "{schema}" TO "{user}"'))

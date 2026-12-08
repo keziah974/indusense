@@ -7,12 +7,15 @@ Pipeline de données pour la maintenance prédictive (architecture Bronze → Si
 - `silver_transformation.ipynb` : passage du Bronze au Silver (typage, doublons, qualité), documents de suivi dans `docs/silver/`
 - `gold_dataset.ipynb` : passage du Silver au Gold (variables, cible, découpage), export `data/gold/gold.parquet` versionné par DVC,
   documents de suivi dans `docs/gold/`
+- `b5_prediction_panne.ipynb` : prédiction de panne, comparaison de modèles (hasard, logistique, Naive Bayes, forêt aléatoire, XGBoost) sur le Gold du formateur
+  (`data/raw/indusense_gold.parquet`, téléchargé depuis Hugging Face si absent, non versionné) et sur notre Gold
 
 ## Prérequis
 
 - [uv](https://docs.astral.sh/uv/)
 - [Docker](https://docs.docker.com/get-docker/) avec Docker Compose
 - VS Code avec les extensions Python et Jupyter
+- macOS : `brew install libomp` (bibliothèque OpenMP nécessaire à XGBoost)
 
 ## Installation
 
@@ -78,18 +81,28 @@ docker compose exec db psql -U indusense_user -d indusense_db -c "select version
 ### 5. Lancer les notebooks
 
 Ouvrir le projet dans VS Code (`code .`), ouvrir un notebook, sélectionner le kernel `.venv` puis **Run All**.
-Ordre : `bronze_ingestion.ipynb`, `silver_transformation.ipynb` puis `gold_dataset.ipynb` (chaque couche lit la précédente).
+PostgreSQL doit tourner pour tous les notebooks sauf `identity_cards.ipynb`.
+Ordre : `bronze_ingestion.ipynb`, `silver_transformation.ipynb` puis `gold_dataset.ipynb` (chaque couche lit la précédente),
+enfin `b5_prediction_panne.ipynb` (lit les deux Gold ; le nôtre via `uv run dvc pull` s'il n'est pas déjà présent).
 
-### 6. Lancer Grafana (graphiques du Silver)
+### 6. Lancer Grafana (graphiques du Silver, du Gold et des modèles)
 
-Après avoir exécuté `silver_transformation.ipynb` (il crée le compte `grafana_reader`, en lecture seule sur le schéma `silver`) :
+Après avoir exécuté `silver_transformation.ipynb` (il crée le compte `grafana_reader`, en lecture seule sur le schéma `silver`).
+`gold_dataset.ipynb` copie le Gold dans `gold.dataset` et `b5_prediction_panne.ipynb` écrit `ml.scores` et `ml.predictions` ;
+chacun donne à `grafana_reader` la lecture seule de son schéma (jamais du Bronze).
 
 ```shell
 docker compose up -d --no-deps --wait grafana
 ```
 
 `--no-deps` lance Grafana seul, sans Prometheus. Ouvrir http://localhost:3000 (ou le `GRAFANA_PORT` du `.env`),
-se connecter avec `GRAFANA_ADMIN_USER` / `GRAFANA_ADMIN_PASSWORD`, puis **Dashboards → InduSense → InduSense Silver**.
+se connecter avec `GRAFANA_ADMIN_USER` / `GRAFANA_ADMIN_PASSWORD`, puis **Dashboards → InduSense** :
+
+| Tableau de bord | Contenu |
+|---|---|
+| InduSense Silver | mesures par machine, qualité du Silver |
+| InduSense Gold | lignes et taux de panne par ensemble et par machine, variables selon la cible, variables et cible heure par heure |
+| InduSense B5 — modèles | PR-AUC par modèle, rappel et précision, matrice de confusion, probabilité de panne heure par heure face aux incidents réels |
 
 La connexion à la base et le tableau de bord sont créés automatiquement à partir de `monitoring/grafana/` (versionné).
 

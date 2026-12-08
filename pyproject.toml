@@ -9,8 +9,10 @@ dependencies = [
     "psycopg[binary]>=3.3.9",
     "pyarrow>=26.0.1",
     "python-dotenv>=1.2.4",
+    "scikit-learn>=1.9.1",
     "sqlalchemy>=2.1.9",
     "sqlglot>=30.33.0",
+    "xgboost>=3.4.1",
 ]
 
 [project.scripts]
