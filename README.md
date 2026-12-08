@@ -7,7 +7,7 @@ Pipeline de données pour la maintenance prédictive (architecture Bronze → Si
 - `silver_transformation.ipynb` : passage du Bronze au Silver (typage, doublons, qualité), documents de suivi dans `docs/silver/`
 - `gold_dataset.ipynb` : passage du Silver au Gold (variables, cible, découpage), export `data/gold/gold.parquet` versionné par DVC,
   documents de suivi dans `docs/gold/`
-- `b5_prediction_panne.ipynb` : premier modèle de prédiction de panne (régression logistique et XGBoost) sur le Gold du formateur
+- `b5_prediction_panne.ipynb` : prédiction de panne, comparaison de modèles (hasard, logistique, Naive Bayes, forêt aléatoire, XGBoost) sur le Gold du formateur
   (`data/raw/indusense_gold.parquet`, téléchargé depuis Hugging Face si absent, non versionné) et sur notre Gold
 
 ## Prérequis
