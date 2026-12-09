@@ -21,3 +21,7 @@ artifacts/
 
 # Gold du formateur (Hugging Face) : téléchargé par b5_prediction_panne.ipynb
 data/raw/
+
+# Suivi des essais MLflow (optimisation_hyperparametres.ipynb) : local, recréé à chaque exécution
+mlflow.db
+mlruns/

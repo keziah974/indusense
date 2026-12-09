@@ -9,6 +9,8 @@ Pipeline de données pour la maintenance prédictive (architecture Bronze → Si
   documents de suivi dans `docs/gold/`
 - `b5_prediction_panne.ipynb` : prédiction de panne, baseline logistique et deux modèles alternatifs (forêt aléatoire, XGBoost), référence au hasard,
   sur le Gold de la formatrice (`data/raw/indusense_gold.parquet`, téléchargé depuis Hugging Face si absent, non versionné) ; plan aligné sur la trame de la séance
+- `optimisation_hyperparametres.ipynb` : optimisation des hyperparamètres de la forêt aléatoire et de XGBoost avec Optuna
+  (validation croisée temporelle sur le train), comparaison avant / après, suivi des essais dans MLflow ; synthèse dans `docs/optimisation/synthese.md`
 
 ## Prérequis
 
@@ -83,7 +85,11 @@ docker compose exec db psql -U indusense_user -d indusense_db -c "select version
 Ouvrir le projet dans VS Code (`code .`), ouvrir un notebook, sélectionner le kernel `.venv` puis **Run All**.
 PostgreSQL doit tourner pour tous les notebooks sauf `identity_cards.ipynb`.
 Ordre : `bronze_ingestion.ipynb`, `silver_transformation.ipynb` puis `gold_dataset.ipynb` (chaque couche lit la précédente),
-enfin `b5_prediction_panne.ipynb` (lit le Gold de la formatrice, indépendant de nos couches).
+enfin `b5_prediction_panne.ipynb` (lit le Gold de la formatrice, indépendant de nos couches),
+puis `optimisation_hyperparametres.ipynb` (même Gold, sans PostgreSQL ; environ 20 minutes de calcul).
+
+Voir les essais dans MLflow après l'optimisation : `uv run mlflow ui --backend-store-uri sqlite:///mlflow.db --port 5001`, puis http://localhost:5001 (le port 5000 est pris par AirPlay sur macOS)
+(base locale `mlflow.db` et dossier `mlruns/`, non versionnés).
 
 ### 6. Lancer Grafana (graphiques du Silver, du Gold et des modèles)
 
