@@ -17,30 +17,6 @@
  "templating": {
   "list": [
    {
-    "name": "gold",
-    "label": "Gold",
-    "type": "custom",
-    "query": "Formateur,Projet",
-    "current": {
-     "text": "Formateur",
-     "value": "Formateur"
-    },
-    "options": [
-     {
-      "text": "Formateur",
-      "value": "Formateur",
-      "selected": true
-     },
-     {
-      "text": "Projet",
-      "value": "Projet",
-      "selected": false
-     }
-    ],
-    "includeAll": false,
-    "multi": false
-   },
-   {
     "name": "modele",
     "label": "Modèle",
     "type": "query",
@@ -66,8 +42,8 @@
      "type": "grafana-postgresql-datasource",
      "uid": "indusense-silver"
     },
-    "query": "SELECT DISTINCT machine FROM ml.predictions WHERE gold = '$gold' ORDER BY 1",
-    "definition": "SELECT DISTINCT machine FROM ml.predictions WHERE gold = '$gold' ORDER BY 1",
+    "query": "SELECT DISTINCT machine FROM ml.predictions ORDER BY 1",
+    "definition": "SELECT DISTINCT machine FROM ml.predictions ORDER BY 1",
     "refresh": 1,
     "current": {
      "text": "MACH-03",
@@ -106,7 +82,7 @@
   {
    "id": 1,
    "type": "row",
-   "title": "Comparaison des modèles — Gold $gold",
+   "title": "Comparaison des modèles — Gold formatrice",
    "collapsed": false,
    "gridPos": {
     "h": 1,
@@ -141,7 +117,7 @@
      "editorMode": "code",
      "format": "table",
      "rawQuery": true,
-     "rawSql": "SELECT modele,\n       round(max(pr_auc) FILTER (WHERE split = 'validation')::numeric, 3) AS validation,\n       round(max(pr_auc) FILTER (WHERE split = 'test')::numeric, 3) AS test\nFROM ml.scores WHERE gold = '$gold' GROUP BY modele ORDER BY validation DESC"
+     "rawSql": "SELECT modele,\n       round(max(pr_auc) FILTER (WHERE split = 'validation')::numeric, 3) AS validation,\n       round(max(pr_auc) FILTER (WHERE split = 'test')::numeric, 3) AS test\nFROM ml.scores GROUP BY modele ORDER BY validation DESC"
     }
    ],
    "options": {
@@ -174,7 +150,7 @@
      "editorMode": "code",
      "format": "table",
      "rawQuery": true,
-     "rawSql": "SELECT modele, split, round(seuil::numeric, 3) AS seuil,\n       round(100 * rappel::numeric, 1) AS \"rappel (%)\", round(100 * \"precision\"::numeric, 1) AS \"précision (%)\",\n       vp AS \"pannes annoncées\", fn AS \"pannes ratées\", fp AS \"fausses alertes\"\nFROM ml.scores WHERE gold = '$gold' AND modele <> 'Hasard' ORDER BY split DESC, pr_auc DESC"
+     "rawSql": "SELECT modele, split, round(seuil::numeric, 3) AS seuil,\n       round(100 * rappel::numeric, 1) AS \"rappel (%)\", round(100 * \"precision\"::numeric, 1) AS \"précision (%)\",\n       vp AS \"pannes annoncées\", fn AS \"pannes ratées\", fp AS \"fausses alertes\"\nFROM ml.scores WHERE modele <> 'Hasard' ORDER BY split DESC, pr_auc DESC"
     }
    ]
   },
@@ -203,7 +179,7 @@
      "editorMode": "code",
      "format": "table",
      "rawQuery": true,
-     "rawSql": "SELECT 'réel : pas de panne' AS \" \", vn AS \"prédit : pas de panne\", fp AS \"prédit : panne\"\nFROM ml.scores WHERE gold = '$gold' AND modele = '$modele' AND split = 'test'\nUNION ALL\nSELECT 'réel : panne', fn, vp\nFROM ml.scores WHERE gold = '$gold' AND modele = '$modele' AND split = 'test'"
+     "rawSql": "SELECT 'réel : pas de panne' AS \" \", vn AS \"prédit : pas de panne\", fp AS \"prédit : panne\"\nFROM ml.scores WHERE modele = '$modele' AND split = 'test'\nUNION ALL\nSELECT 'réel : panne', fn, vp\nFROM ml.scores WHERE modele = '$modele' AND split = 'test'"
     }
    ]
   },
@@ -232,7 +208,7 @@
      "editorMode": "code",
      "format": "table",
      "rawQuery": true,
-     "rawSql": "SELECT round(100 * rappel::numeric, 0) AS \"pannes annoncées (%)\", round(100 * \"precision\"::numeric, 0) AS \"alertes justifiées (%)\",\n       round(fp::numeric / nullif(vp, 0), 1) AS \"fausses alertes par vraie panne\"\nFROM ml.scores WHERE gold = '$gold' AND modele = '$modele' AND split = 'test'"
+     "rawSql": "SELECT round(100 * rappel::numeric, 0) AS \"pannes annoncées (%)\", round(100 * \"precision\"::numeric, 0) AS \"alertes justifiées (%)\",\n       round(fp::numeric / nullif(vp, 0), 1) AS \"fausses alertes par vraie panne\"\nFROM ml.scores WHERE modele = '$modele' AND split = 'test'"
     }
    ],
    "options": {
@@ -286,7 +262,7 @@
      "editorMode": "code",
      "format": "time_series",
      "rawQuery": true,
-     "rawSql": "SELECT predicted_at AS time, proba AS \"probabilité de panne\", seuil AS \"seuil d'alerte\", label AS \"panne dans les 24 h (réel)\"\nFROM ml.predictions WHERE gold = '$gold' AND modele = '$modele' AND machine = '$machine' AND $__timeFilter(predicted_at)\nORDER BY 1"
+     "rawSql": "SELECT predicted_at AS time, proba AS \"probabilité de panne\", seuil AS \"seuil d'alerte\", label AS \"panne dans les 24 h (réel)\"\nFROM ml.predictions WHERE modele = '$modele' AND machine = '$machine' AND $__timeFilter(predicted_at)\nORDER BY 1"
     }
    ],
    "fieldConfig": {
