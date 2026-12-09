@@ -7,8 +7,8 @@ Pipeline de données pour la maintenance prédictive (architecture Bronze → Si
 - `silver_transformation.ipynb` : passage du Bronze au Silver (typage, doublons, qualité), documents de suivi dans `docs/silver/`
 - `gold_dataset.ipynb` : passage du Silver au Gold (variables, cible, découpage), export `data/gold/gold.parquet` versionné par DVC,
   documents de suivi dans `docs/gold/`
-- `b5_prediction_panne.ipynb` : prédiction de panne, comparaison de modèles (hasard, logistique, Naive Bayes, forêt aléatoire, XGBoost) sur le Gold du formateur
-  (`data/raw/indusense_gold.parquet`, téléchargé depuis Hugging Face si absent, non versionné) et sur notre Gold
+- `b5_prediction_panne.ipynb` : prédiction de panne, baseline logistique et deux modèles alternatifs (forêt aléatoire, XGBoost), référence au hasard,
+  sur le Gold de la formatrice (`data/raw/indusense_gold.parquet`, téléchargé depuis Hugging Face si absent, non versionné) ; plan aligné sur la trame de la séance
 
 ## Prérequis
 
@@ -83,7 +83,7 @@ docker compose exec db psql -U indusense_user -d indusense_db -c "select version
 Ouvrir le projet dans VS Code (`code .`), ouvrir un notebook, sélectionner le kernel `.venv` puis **Run All**.
 PostgreSQL doit tourner pour tous les notebooks sauf `identity_cards.ipynb`.
 Ordre : `bronze_ingestion.ipynb`, `silver_transformation.ipynb` puis `gold_dataset.ipynb` (chaque couche lit la précédente),
-enfin `b5_prediction_panne.ipynb` (lit les deux Gold ; le nôtre via `uv run dvc pull` s'il n'est pas déjà présent).
+enfin `b5_prediction_panne.ipynb` (lit le Gold de la formatrice, indépendant de nos couches).
 
 ### 6. Lancer Grafana (graphiques du Silver, du Gold et des modèles)
 
