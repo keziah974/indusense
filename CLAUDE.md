@@ -20,6 +20,8 @@ données industrielles (télémétrie machines, relevés d'incidents, référent
 - B5 : `b5_prediction_panne.ipynb` (scikit-learn, XGBoost, matplotlib ; macOS : `brew install libomp`), Gold de la formatrice seul, dans
   `data/raw/` (ignoré par Git). Sa cible `label_failure_next_*` inclut l'heure en cours (fuite) : cible corrigée
   `future_incident_count_24h − incident_count_1h > 0` + purge des lignes à cheval sur deux splits.
+- Optimisation : `optimisation_hyperparametres.ipynb` (Optuna, MLflow en base locale `sqlite:///mlflow.db` + `mlruns/`, non versionnés).
+  Chargement du Gold de la formatrice partagé dans `src/indusense/trainer_gold.py` (même correction que le B5, qui la détaille pas à pas).
 - Grafana lit aussi `gold.dataset` (copie du Parquet, écrite par `gold_dataset.ipynb`) et `ml.scores` / `ml.predictions`
   (écrits par `b5_prediction_panne.ipynb`). Lecture accordée par `grant_read(engine, schema)` de `src/indusense/db.py`.
   Tableaux de bord `indusense_gold.json` et `indusense_b5.json` dans `monitoring/grafana/dashboards/`.
