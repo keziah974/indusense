@@ -88,7 +88,7 @@ Ordre : `bronze_ingestion.ipynb`, `silver_transformation.ipynb` puis `gold_datas
 enfin `b5_prediction_panne.ipynb` (lit le Gold de la formatrice, indépendant de nos couches),
 puis `optimisation_hyperparametres.ipynb` (même Gold, sans PostgreSQL ; environ 20 minutes de calcul).
 
-Voir les essais dans MLflow après l'optimisation : `uv run mlflow ui --backend-store-uri sqlite:///mlflow.db`, puis http://localhost:5000
+Voir les essais dans MLflow après l'optimisation : `uv run mlflow ui --backend-store-uri sqlite:///mlflow.db --port 5001`, puis http://localhost:5001 (le port 5000 est pris par AirPlay sur macOS)
 (base locale `mlflow.db` et dossier `mlruns/`, non versionnés).
 
 ### 6. Lancer Grafana (graphiques du Silver, du Gold et des modèles)
